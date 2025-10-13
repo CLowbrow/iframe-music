@@ -78,7 +78,7 @@ export default function MusicPlayer() {
 
     // Send ready message to parent
     if (window.parent !== window) {
-      window.parent.postMessage({ type: "PLAYER_READY" }, "*")
+      // window.parent.postMessage({ type: "PLAYER_READY" }, "*")
       console.log("[v0] Sent PLAYER_READY message to parent")
     }
 
