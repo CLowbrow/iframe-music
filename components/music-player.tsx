@@ -45,14 +45,16 @@ export default function MusicPlayer() {
       setLatestMessage(formatMessage(event.data))
 
       try {
-        const { type, code } = event.data
+        const { type, data } = event.data
 
-        if (type === "SONG_CODE" && code) {
+        if (type === "data" && data) {
           // Clear timeout since we received the code
           if (timeoutRef.current) {
             clearTimeout(timeoutRef.current)
             timeoutRef.current = null
           }
+
+          const code = data.output?.[0]?.message?.content || "";
 
           console.log("[v0] Processing song code...")
 
