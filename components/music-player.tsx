@@ -16,10 +16,13 @@ export default function MusicPlayer() {
   useEffect(() => {
     // Set timeout for receiving song code
     timeoutRef.current = setTimeout(() => {
-      if (state === "waiting") {
-        setState("error")
-        setErrorMessage("No song received. Please ensure the parent window is sending song code via postMessage.")
-      }
+      setState((currentState) => {
+        if (currentState === "waiting") {
+          setErrorMessage("No song received. Please ensure the parent window is sending song code via postMessage.")
+          return "error"
+        }
+        return currentState
+      })
     }, 5000) // 5 seconds timeout
 
     // Listen for postMessage from parent window
@@ -68,7 +71,7 @@ export default function MusicPlayer() {
         clearTimeout(timeoutRef.current)
       }
     }
-  }, [state])
+  }, []) // Removed state dependency - event listener should only be set up once on mount
 
   const handlePlay = async () => {
     try {
