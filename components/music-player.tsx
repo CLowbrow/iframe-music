@@ -54,7 +54,8 @@ export default function MusicPlayer() {
             timeoutRef.current = null
           }
 
-          const code = data.output?.[0]?.message?.content || "";
+          let code = data.output?.[0]?.message?.content || "";
+          code = code.replace("```", "").replace("```javascript", "");
 
           console.log("[v0] Processing song code...")
 
@@ -78,7 +79,7 @@ export default function MusicPlayer() {
 
     // Send ready message to parent
     if (window.parent !== window) {
-      // window.parent.postMessage({ type: "PLAYER_READY" }, "*")
+      window.parent.postMessage({ "type": "request-data" }, "*")
       console.log("[v0] Sent PLAYER_READY message to parent")
     }
 
