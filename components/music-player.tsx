@@ -10,8 +10,21 @@ type PlayerState = "waiting" | "ready" | "playing" | "paused" | "error"
 export default function MusicPlayer() {
   const [state, setState] = useState<PlayerState>("waiting")
   const [errorMessage, setErrorMessage] = useState<string>("")
+  const [latestMessage, setLatestMessage] = useState<string>("Waiting for postMessage...")
   const songFunctionRef = useRef<(() => void) | null>(null)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+
+  const formatMessage = (data: unknown): string => {
+    if (typeof data === "string") {
+      return data
+    }
+
+    try {
+      return JSON.stringify(data, null, 2)
+    } catch (error) {
+      return String(data)
+    }
+  }
 
   useEffect(() => {
     // Set timeout for receiving song code
@@ -28,6 +41,8 @@ export default function MusicPlayer() {
     // Listen for postMessage from parent window
     const handleMessage = async (event: MessageEvent) => {
       console.log("[v0] Received postMessage:", event.data)
+
+      setLatestMessage(formatMessage(event.data))
 
       try {
         const { type, code } = event.data
@@ -196,6 +211,9 @@ export default function MusicPlayer() {
           </div>
         )}
       </div>
+      <pre className="mt-4 w-full overflow-x-auto rounded-md border border-border bg-muted/50 p-3 text-[8pt] text-muted-foreground whitespace-pre-wrap break-words">
+        {latestMessage}
+      </pre>
     </div>
   )
 }
