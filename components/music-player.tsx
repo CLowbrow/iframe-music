@@ -64,6 +64,7 @@ export default function MusicPlayer() {
           code = code.replace("```", "").replace("```javascript", "");
 
           // Wrap the received code in a function
+          console.log(code);
           const wrappedFunction = new Function("Tone", code)
 
           // Store the function
