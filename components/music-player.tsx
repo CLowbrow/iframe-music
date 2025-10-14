@@ -61,7 +61,7 @@ export default function MusicPlayer() {
           } else {
             code = data.output?.[0]?.message?.content || "";
           }
-          code = code.replace("```", "").replace("```javascript", "");
+          code = code.replace("```javascript", "").replace("```", "");
 
           // Wrap the received code in a function
           console.log(code);
