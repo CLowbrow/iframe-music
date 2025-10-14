@@ -57,7 +57,7 @@ export default function MusicPlayer() {
 
           let code = ""
           if (typeof data.output === "string") {
-            code = JSON.parse(data.output);
+            code = data.output;
           } else {
             code = data.output?.[0]?.message?.content || "";
           }
